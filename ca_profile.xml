@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Maintainer>
+  <Profile>Unraid templates for M3U Stream Manager, a load balancer and failover proxy for M3U live TV. Questions and problems go to the app's GitHub issues.</Profile>
+  <WebPage>https://github.com/skillsjr123/m3u-stream-manager</WebPage>
+  <Icon>https://raw.githubusercontent.com/skillsjr123/unraid-templates/main/icons/m3u-stream-manager.png</Icon>
+</Maintainer>

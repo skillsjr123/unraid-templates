@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>m3u-stream-manager</Name>
+  <Repository>skillsjr123/m3u-stream-manager:latest</Repository>
+  <Registry>https://hub.docker.com/r/skillsjr123/m3u-stream-manager</Registry>
+  <Network>bridge</Network>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/skillsjr123/m3u-stream-manager/issues</Support>
+  <Project>https://github.com/skillsjr123/m3u-stream-manager</Project>
+  <Overview>A load balancer and failover proxy for M3U live TV. It shares channels out across several provider accounts, moves a channel to another account when one fails or is refused, and gives your media server (Emby, and other M3U tuners) one playlist to use. It has a dashboard with sign-in, a guide and a troubleshooting export. Bring your own M3U playlists, one per provider account you are entitled to use. No channels or playlists are included.</Overview>
+  <Category>MediaServer:Video Network:Proxy</Category>
+  <WebUI>http://[IP]:[PORT:8082]/</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/skillsjr123/unraid-templates/main/m3u-stream-manager.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/skillsjr123/unraid-templates/main/icons/m3u-stream-manager.png</Icon>
+  <ExtraParams>--restart unless-stopped --security-opt no-new-privileges:true</ExtraParams>
+  <PostArgs/>
+  <Requires>The host port and the container port must be the same number, and equal to the port under [server] in config.ini (8082 unless you change it), because the proxy builds its own stream addresses from that port. After the first start, open the WebUI, finish setup with the code in setup_code.txt in the appdata folder, then add your playlists under Settings. Tuner address for your media server: http://[your server's address]:8082/playlist.m3u</Requires>
+  <Config Name="WebUI / Playlist port" Target="8082" Default="8082" Mode="tcp" Description="Host port must equal the container port (8082) and the port under [server] in config.ini" Type="Port" Display="always" Required="true" Mask="false">8082</Config>
+  <Config Name="Appdata" Target="/data" Default="/mnt/user/appdata/m3u-stream-manager" Mode="rw" Description="Settings, users, the log and custom outage videos. Keep this folder private: it holds your provider and sign-in details." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/m3u-stream-manager</Config>
+  <Config Name="M3U files" Target="/m3u" Default="/mnt/user/appdata/m3u-stream-manager/m3u" Mode="ro" Description="Folder with your provider M3U files, one per account (read-only). Not needed if your playlists are web addresses." Type="Path" Display="always" Required="false" Mask="false">/mnt/user/appdata/m3u-stream-manager/m3u</Config>
+  <Config Name="TZ" Target="TZ" Default="Etc/UTC" Mode="" Description="Time zone for the log and the daily reset, for example America/New_York" Type="Variable" Display="advanced" Required="false" Mask="false">Etc/UTC</Config>
+  <Config Name="PUID" Target="PUID" Default="99" Mode="" Description="User the app runs as (99 = nobody). The appdata folder is handed to this user on start." Type="Variable" Display="advanced" Required="false" Mask="false">99</Config>
+  <Config Name="PGID" Target="PGID" Default="100" Mode="" Description="Group the app runs as (100 = users)." Type="Variable" Display="advanced" Required="false" Mask="false">100</Config>
+</Container>
